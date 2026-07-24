@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="home.css" />
+    <title>DevDocs - Home</title>
+  </head>
+  <body>
+    <header>
+      <figure id="imagem-navegacao">
+        <a href="home.html">
+          <img src="img/DevDocs.png" alt="DevDocs" />
+        </a>
+      </figure>
+
+      <nav class="navegacao-site">
+        <ul class="lista-navegacao">
+          <li class="item-navegacao">
+            <a class="link-navegacao" href="home.html">Home</a>
+          </li>
+          <li class="item-navegacao">
+            <a class="link-navegacao" href="recursos.html">Recursos</a>
+          </li>
+        </ul>
+      </nav>
+
+      <form class="formulario-busca" action="#" method="get">
+        <label id="icone-busca" for="campo-busca">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+            />
+          </svg>
+        </label>
+        <input
+          id="campo-busca"
+          type="search"
+          name="busca"
+          placeholder="Busque aqui..."
+        />
+        <button id="botao-busca" type="submit">Buscar</button>
+      </form>
+    </header>
+
+    <main>
+      <!-- Introdução -->
+      <section class="explicacao">
+        <h1>Documentação de Linguagens de Programação</h1>
+        <p>
+          Explore as principais linguagens de programação, suas características
+          e aplicações.
+        </p>
+      </section>
+
+      <!-- Lista de Cards -->
+      <div id="cards">
+        <!-- Java -->
+        <section class="card-linguagem">
+          <figure>
+            <img class="imagem-card" src="img/java.jfif" alt="Java" />
+          </figure>
+
+          <h2 class="titulo-card">
+            <a href="https://www.java.com/pt-br/" target="_blank">Java</a>
+          </h2>
+
+          <p class="texto-card">
+            Java é uma linguagem orientada a objetos, robusta e multiplataforma,
+            amplamente utilizada em aplicações empresariais.
+          </p>
+
+          <h3 class="subtitulo-card">Para que serve?</h3>
+
+          <p class="texto-servico">
+            Desenvolvimento de aplicações empresariais, sistemas Android,
+            servidores, sistemas distribuídos e aplicações de grande porte.
+          </p>
+
+          <section class="detalhes-info">
+            <h4>Quais são suas características?</h4>
+            <ul class="lista-caracteristicas">
+              <li class="item-caracteristica">
+                Princípio "Write Once, Run Anywhere" (WORA)
+              </li>
+              <li class="item-caracteristica">
+                Fortemente tipada e orientada a objetos
+              </li>
+              <li class="item-caracteristica">
+                Gerenciamento automático de memória (Garbage Collection)
+              </li>
+              <li class="item-caracteristica">
+                Grande ecossistema corporativo
+              </li>
+              <li class="item-caracteristica">
+                Alto desempenho e escalabilidade
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Python -->
+        <section class="card-linguagem">
+          <figure>
+            <img class="imagem-card" src="img/java.jfif" alt="Python" />
+          </figure>
+
+          <h2 class="titulo-card">
+            <a href="https://www.python.org/" target="_blank">Python</a>
+          </h2>
+
+          <p class="texto-card">
+            Python é uma linguagem simples, versátil e muito usada por
+            iniciantes e profissionais em diversas áreas da tecnologia.
+          </p>
+
+          <h3 class="subtitulo-card">Para que serve?</h3>
+
+          <p class="texto-servico">
+            Desenvolvimento web, automação de tarefas, análise de dados,
+            inteligência artificial, ciência de dados e criação de scripts.
+          </p>
+
+          <section class="detalhes-info">
+            <h4>Quais são suas características?</h4>
+            <ul class="lista-caracteristicas">
+              <li class="item-caracteristica">Sintaxe simples e legível</li>
+              <li class="item-caracteristica">
+                Grande quantidade de bibliotecas
+              </li>
+              <li class="item-caracteristica">
+                Muito usada em dados e inteligência artificial
+              </li>
+              <li class="item-caracteristica">Comunidade ampla e ativa</li>
+              <li class="item-caracteristica">
+                Boa escolha para automações e protótipos rápidos
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- Go -->
+        <section class="card-linguagem">
+          <figure>
+            <img class="imagem-card" src="img/java.jfif" alt="Go" />
+          </figure>
+
+          <h2 class="titulo-card">
+            <a href="https://go.dev/" target="_blank">GO</a>
+          </h2>
+
+          <p class="texto-card">
+            Go é uma linguagem criada para simplicidade, velocidade e facilidade
+            de manutenção em sistemas concorrentes.
+          </p>
+
+          <h3 class="subtitulo-card">Para que serve?</h3>
+
+          <p class="texto-servico">
+            APIs, serviços backend, ferramentas de infraestrutura e aplicações
+            de alto desempenho.
+          </p>
+
+          <section class="detalhes-info">
+            <h4>Quais são suas características?</h4>
+            <ul class="lista-caracteristicas">
+              <li class="item-caracteristica">Compilada e rápida</li>
+              <li class="item-caracteristica">Sintaxe simples</li>
+              <li class="item-caracteristica">
+                Concorrência nativa com goroutines
+              </li>
+              <li class="item-caracteristica">
+                Muito usada em backends modernos
+              </li>
+              <li class="item-caracteristica">Boa para sistemas escaláveis</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- TypeScript -->
+        <section class="card-linguagem">
+          <figure>
+            <img class="imagem-card" src="img/java.jfif" alt="TypeScript" />
+          </figure>
+
+          <h2 class="titulo-card">
+            <a href="https://www.typescriptlang.org/" target="_blank"
+              >TypeScript</a
+            >
+          </h2>
+
+          <p class="texto-card">
+            O TypeScript adiciona tipos ao JavaScript para detectar erros antes
+            da execução, trazendo segurança, autocomplete e fácil manutenção
+            para grandes projetos.
+          </p>
+
+          <h3 class="subtitulo-card">Para que serve?</h3>
+
+          <p class="texto-servico">
+            Serve para detectar erros no código antes da execução, organizar
+            grandes projetos e melhorar o autocomplete no editor.
+          </p>
+
+          <section class="detalhes-info">
+            <h4>Quais são suas características?</h4>
+            <ul class="lista-caracteristicas">
+              <li class="item-caracteristica">É tipado</li>
+              <li class="item-caracteristica">Seguro</li>
+              <li class="item-caracteristica">
+                Detecta erros antes da execução
+              </li>
+              <li class="item-caracteristica">
+                Muito usada em backends modernos
+              </li>
+              <li class="item-caracteristica">
+                Melhora o autocomplete e facilita a manutenção do código
+              </li>
+            </ul>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer>&copy; arthur 2026</footer>
+  </body>
+</html>

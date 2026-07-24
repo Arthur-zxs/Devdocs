@@ -1,0 +1,450 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f5f7fb;
+  color: #1f2937;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  overflow-x: hidden; /* Evita qualquer barra de rolagem para os lados por causa do left */
+}
+
+/* parte universal */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 90px;
+  padding: 16px 40px;
+  background-color: rgba(96, 96, 214, 0.575);
+}
+#navigation-image {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid aliceblue;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+#navigation-image img {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+.explanation {
+  max-width: 900px;
+  margin: 70px auto 40px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.explanation h1 {
+  margin-bottom: 12px;
+  font-size: 36px;
+}
+
+.explanation p {
+  color: #4b5563;
+  font-size: 18px;
+  padding-bottom: 30px;
+}
+#icon {
+  display: flex;
+  color: aliceblue;
+}
+
+#search-field {
+  width: 190px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 2px solid rgb(226, 226, 226);
+  border-radius: 8px;
+  background-color: rgb(255, 255, 255);
+}
+
+#search-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 2px solid rgb(226, 226, 226);
+  border-radius: 5px;
+  background-color: rgb(255, 255, 255);
+  color: #1f2937;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#search-button:hover {
+  background-color: #eef2ff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.site-nav__link {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  text-decoration: underline;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ADICIONADO: Controla a altura e esconde o rastro do position relative */
+main {
+  position: relative;
+  height: auto;
+  overflow: hidden;
+}
+
+.identificacao {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 33px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cards-positivos {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.2);
+}
+.cards-negativo {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.2);
+}
+.pontos-positivos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pontos-negativos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.obs-negativo {
+  background-color: rgba(255, 158, 158, 0.13);
+  padding: 15px;
+  margin: 8px;
+  border-radius: 8px;
+  color: rgb(126, 0, 0);
+}
+
+.obs-positivo {
+  background-color: rgba(189, 255, 158, 0.315);
+  padding: 15px;
+  margin: 8px;
+  border-radius: 8px;
+  color: rgb(0, 126, 57);
+}
+@media (max-width: 735px) {
+
+  /* 1. CORRIGIDO: Tag 'header' sem o ponto.
+     Empilha a logo, a navegação e a busca na vertical */
+  header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 10px;
+  }
+
+  /* Diminui os links do menu para caberem lado a lado no celular */
+  .site-nav__list {
+    gap: 20px;
+  }
+
+  .site-nav__link {
+    font-size: 16px;
+  }
+
+  /* 2. Seção de Identificação (Positivos e Negativos) */
+  .identificacao {
+    display: flex;
+    flex-direction: column; /* Transforma as 2 colunas em 1 única fila vertical */
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .cards-positivos,
+  .cards-negativo {
+    margin: 0; /* Remove a margem para o card não estourar a largura da tela */
+  }
+
+  /* 3. NOVO: Seção de Stacks (Front, Back, etc) */
+  .stacks {
+    grid-template-columns: repeat(3,1fr); /* Transforma as 3 colunas em apenas 1 coluna */
+    padding: 15px;
+    gap: 20px;
+  }
+
+  /* Ajustes finos nos títulos */
+  .explanation h1 {
+    font-size: 26px;
+  }
+}
+
+
+/* satcks */
+.stacks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 50px;
+  gap: 70px;
+  
+}
+.intro-stacks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 60px;
+}
+.front {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgb(97, 97, 255);
+  border-radius: 8px;
+  background-color: #ffffff;
+   box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.2);
+}
+
+.explication-stacks {
+  margin-left: 20px;
+  padding-top: 20px;
+}
+.tecno-f {
+  margin-left: 20px;
+}
+.tecno-f h4 {
+  color: rgba(37, 37, 255, 0.925);
+}
+.front p {
+  padding: 8px;
+}
+.tecno-item-f {
+  padding: 10px;
+  margin-left: 28px;
+  font-size: 13px;
+}
+.tecno-item-f::marker {
+  color: rgba(37, 37, 255, 0.925);
+}
+.p-explication-f {
+  color: blue;
+}
+.pontos-f {
+  padding: 5px;
+}
+.pontos-f h4 {
+  color: rgb(0, 161, 0);
+}
+.ponto-item-f {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.ponto-item-f::marker {
+  color: rgb(0, 161, 0);
+}
+.desafios-f {
+  padding: 5px;
+}
+.desafios-f h4 {
+  color: red;
+}
+.desafios-item-f {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.desafios-item-f::marker {
+  color: red;
+}
+
+/* back */
+.back {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgb(104, 104, 104);
+  border-radius: 8px;
+  background-color: #ffffff;
+   box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.2);
+}
+.explication-stacks {
+  margin-left: 20px;
+  padding-top: 20px;
+}
+.tecno-b {
+  margin-left: 20px;
+}
+.tecno-b h4 {
+  color: rgba(75, 75, 75, 0.925);
+}
+.back p {
+  padding: 8px;
+}
+.tecno-item-b {
+  padding: 10px;
+  margin-left: 28px;
+  font-size: 13px;
+}
+.tecno-item-b::marker {
+  color: rgba(75, 75, 75, 0.925);
+}
+.p-explication-b {
+  color: rgba(75, 75, 75, 0.925);
+}
+.pontos-b {
+  padding: 5px;
+}
+.pontos-b h4 {
+  color: rgb(0, 161, 0);
+}
+.ponto-item-b {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.ponto-item-b::marker {
+  color: rgb(0, 161, 0);
+}
+.desafios-b {
+  padding: 5px;
+}
+.desafios-b h4 {
+  color: red;
+}
+.desafios-item-b {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.desafios-item-b::marker {
+  color: red;
+}
+
+/* fullstack */
+.full {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgba(120, 0, 201, 0.925);
+  border-radius: 8px;
+  background-color: #ffffff;
+   box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.2);
+}
+.explication-stacks {
+  margin-left: 20px;
+  padding-top: 20px;
+}
+.tecno-full {
+  margin-left: 20px;
+}
+.tecno-full fullh4 {
+  color:  rgba(143, 0, 179, 0.925);
+}
+.full p {
+  padding: 8px;
+}
+.tecno-item-full {
+  padding: 10px;
+  margin-left: 28px;
+  font-size: 13px;
+}
+.tecno-item-full::marker {
+  color: rgba(120, 0, 201, 0.925);
+}
+.p-explication-full {
+  color: rgba(143, 0, 179, 0.925);
+}
+.pontos-full {
+  padding: 5px;
+}
+.pontos-full h4 {
+  color: rgb(0, 161, 0);
+}
+.ponto-item-full {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.ponto-item-full::marker {
+  color: rgb(0, 161, 0);
+}
+.desafios-full {
+  padding: 5px;
+}
+.desafios-full h4 {
+  color: red;
+}
+.desafios-item-full {
+  padding: 5px;
+  margin-left: 20px;
+  font-size: 13px;
+}
+.desafios-item-full::marker {
+  color: red;
+
+}
+
+@media (max-width:750px){
+  .stacks{
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  background-color: rgba(96, 96, 214, 0.575);
+  color: white;
+}
